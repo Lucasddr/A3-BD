@@ -1,0 +1,28 @@
+{# Tabela reutilizável. Espera: t_ent, t_cfg, t_rows, t_next #}
+{% if t_rows %}
+<div class="wrap">
+<table>
+  <thead><tr>{% for c, l in t_cfg.list_cols %}<th>{{ l }}</th>{% endfor %}<th></th></tr></thead>
+  <tbody>
+  {% for r in t_rows %}
+    {% set pk = pkargs(t_cfg, r) %}
+    <tr>
+      {% for c, l in t_cfg.list_cols %}
+        <td>{% if c == 'situacao' %}<span class="tag {{ r[c] }}">{{ r[c] }}</span>{% else %}{{ r[c]|fmt }}{% endif %}</td>
+      {% endfor %}
+      <td class="acoes">
+        {% if t_cfg.children %}<a class="btn sec peq" href="{{ url_for('detalhe', ent=t_ent, **pk) }}">Ver</a>{% endif %}
+        <a class="btn sec peq" href="{{ url_for('editar', ent=t_ent, next=t_next, **pk) }}">Editar</a>
+        <form class="inline" method="post" action="{{ url_for('excluir', ent=t_ent, next=t_next, **pk) }}"
+              onsubmit="return confirm('Excluir este registro?');">
+          <button class="btn perigo peq">Excluir</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="vazio">Nenhum registro.</div>
+{% endif %}

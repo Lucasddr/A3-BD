@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if editing else 'Novo(a)' }} {{ cfg.singular }}{% endblock %}
+{% block content %}
+<h1>{{ 'Editar' if editing else 'Novo(a)' }} {{ cfg.singular|lower }}</h1>
+<form method="post" class="card">
+  <div class="grid">
+  {% for f in fields %}
+    <div>
+      <label for="{{ f.name }}">{{ f.label }}{% if f.required %} *{% endif %}</label>
+      {% if f.choices is defined and not f.readonly %}
+        <select id="{{ f.name }}" name="{{ f.name }}" {{ 'required' if f.required }}>
+          <option value="">— selecione —</option>
+          {% for v, l in f.choices %}<option value="{{ v }}" {{ 'selected' if v == f.value }}>{{ l }}</option>{% endfor %}
+        </select>
+      {% else %}
+        <input id="{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}"
+          type="{{ {'date':'date','datetime':'datetime-local','int':'number','number':'number'}.get(f.kind, 'text') }}"
+          {% if f.kind == 'number' %}step="0.01"{% endif %}
+          {{ 'required' if f.required }} {{ 'readonly' if f.readonly }}>
+      {% endif %}
+      {% if f.help %}<div class="ajuda">{{ f.help }}</div>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <div style="margin-top:18px; display:flex; gap:8px">
+    <button class="btn">Salvar</button>
+    <a class="btn sec" href="{{ next or url_for('listar', ent=ent) }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

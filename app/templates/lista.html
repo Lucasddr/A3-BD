@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }}{% endblock %}
+{% block content %}
+<div class="barra">
+  <h1 style="margin:0">{{ cfg.title }}
+    {% if cfg.weak %}<span class="tag">entidade fraca</span>{% elif cfg.assoc %}<span class="tag">entidade associativa</span>{% endif %}
+  </h1>
+  <div style="display:flex; gap:8px; flex-wrap:wrap">
+    <form method="get">
+      <input name="q" value="{{ busca }}" placeholder="Pesquisar...">
+      <button class="btn sec">Buscar</button>
+    </form>
+    <a class="btn" href="{{ url_for('form', ent=ent) }}">+ Novo</a>
+  </div>
+</div>
+{% set t_ent, t_cfg, t_rows, t_next = ent, cfg, rows, '' %}
+{% include "_tabela.html" %}
+{% endblock %}

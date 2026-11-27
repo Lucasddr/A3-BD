@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.singular }}{% endblock %}
+{% block content %}
+{% set pk = pkargs(cfg, row) %}
+{% set aqui = request.full_path %}
+<div class="barra">
+  <h1 style="margin:0">{{ cfg.singular }} {{ pk.values()|join(' / ') }}</h1>
+  <div>
+    <a class="btn sec" href="{{ url_for('editar', ent=ent, next=aqui, **pk) }}">Editar</a>
+    <a class="btn sec" href="{{ url_for('listar', ent=ent) }}">Voltar</a>
+  </div>
+</div>
+<div class="card">
+  <dl>
+    {% for k in cfg.pk %}{% if k not in cfg.fields|map(attribute='name') %}<dt>{{ k }}</dt><dd>{{ row[k] }}</dd>{% endif %}{% endfor %}
+    {% for f in cfg.fields %}
+      <dt>{{ f.label }}</dt>
+      <dd>{% if f.name == 'situacao' %}<span class="tag {{ row[f.name] }}">{{ row[f.name] }}</span>{% else %}{{ row[f.name]|fmt }}{% endif %}</dd>
+    {% endfor %}
+  </dl>
+</div>
+
+{% for ch in children %}
+  <div class="barra" style="margin-top:28px">
+    <h2 style="margin:0">{{ ch.cfg.title }}
+      {% if ch.cfg.weak %}<span class="tag">entidade fraca</span>{% elif ch.cfg.assoc %}<span class="tag">entidade associativa</span>{% endif %}
+    </h2>
+    <a class="btn peq" href="{{ url_for('form', ent=ch.ent, next=aqui, **{ch.fk: ch.value}) }}">+ Adicionar</a>
+  </div>
+  {% set t_ent, t_cfg, t_rows, t_next = ch.ent, ch.cfg, ch.rows, aqui %}
+  {% include "_tabela.html" %}
+{% endfor %}
+{% endblock %}

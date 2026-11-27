@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Transporte de Cargas{% endblock %}</title>
+<style>
+  :root { --azul:#1f4e79; --azul2:#2e75b6; --cinza:#f3f5f8; --borda:#d6dce4; --verm:#c0392b; --verde:#2e7d32; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--cinza); color:#1c2530; }
+  header { background: var(--azul); color:#fff; padding: 14px 24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  header a.marca { color:#fff; font-weight:700; font-size:18px; text-decoration:none; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; }
+  nav a { color:#dbe7f3; text-decoration:none; padding:6px 10px; border-radius:6px; font-size:14px; }
+  nav a:hover, nav a.ativo { background: rgba(255,255,255,.15); color:#fff; }
+  main { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  .card { background:#fff; border:1px solid var(--borda); border-radius:10px; padding:18px; }
+  table { width:100%; border-collapse: collapse; background:#fff; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--borda); font-size:14px; vertical-align: top; }
+  th { background:#eaf0f7; font-weight:600; }
+  tr:hover td { background:#f8fbff; }
+  .acoes { white-space:nowrap; text-align:right; }
+  .btn { display:inline-block; border:1px solid var(--azul2); background: var(--azul2); color:#fff; padding:7px 14px;
+         border-radius:6px; font-size:14px; text-decoration:none; cursor:pointer; font-family:inherit; }
+  .btn.sec { background:#fff; color: var(--azul2); }
+  .btn.perigo { background:#fff; color: var(--verm); border-color: var(--verm); }
+  .btn.peq { padding:3px 9px; font-size:13px; }
+  form.inline { display:inline; }
+  .barra { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .barra form { display:flex; gap:6px; }
+  input, select { font: inherit; padding:7px 9px; border:1px solid var(--borda); border-radius:6px; width:100%; background:#fff; }
+  input[readonly] { background:#eef1f5; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:14px 18px; }
+  label { font-size:13px; font-weight:600; display:block; margin-bottom:4px; }
+  .ajuda { font-size:12px; color:#66717f; margin-top:3px; }
+  .flash { padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px; }
+  .flash.ok { background:#e8f5e9; color: var(--verde); border:1px solid #c8e6c9; }
+  .flash.erro { background:#fdecea; color: var(--verm); border:1px solid #f5c6cb; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; background:#e3e8ef; }
+  .tag.ABERTA { background:#e3f2fd; color:#1565c0; } .tag.EM_TRANSITO { background:#fff3e0; color:#e65100; }
+  .tag.ENTREGUE { background:#e8f5e9; color:#2e7d32; } .tag.CANCELADA { background:#fdecea; color:#c62828; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); gap:12px; }
+  .kpi { background:#fff; border:1px solid var(--borda); border-radius:10px; padding:14px; text-decoration:none; color:inherit; }
+  .kpi b { display:block; font-size:26px; color: var(--azul); }
+  dl { display:grid; grid-template-columns: 220px 1fr; gap:6px 12px; margin:0; font-size:14px; }
+  dt { font-weight:600; color:#4a5563; }
+  .vazio { color:#7b8794; font-style: italic; padding:10px 0; }
+  .wrap { overflow-x:auto; border:1px solid var(--borda); border-radius:10px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="{{ url_for('home') }}">🚚 Transporte de Cargas</a>
+  <nav>
+    {% for k, t in MENU %}<a href="{{ url_for('listar', ent=k) }}" class="{{ 'ativo' if ent == k else '' }}">{{ t }}</a>{% endfor %}
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Painel</h1>
+<div class="kpis">
+  {% for k, t in MENU %}
+    <a class="kpi" href="{{ url_for('listar', ent=k) }}"><b>{{ counts[k] }}</b>{{ t }}</a>
+  {% endfor %}
+</div>
+
+<h2>Solicitações por situação</h2>
+<div class="wrap"><table>
+  <thead><tr><th>Situação</th><th>Quantidade</th></tr></thead>
+  <tbody>{% for s in situacoes %}<tr><td><span class="tag {{ s.situacao }}">{{ s.situacao }}</span></td><td>{{ s.n }}</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Total de frete por cliente</h2>
+<div class="wrap"><table>
+  <thead><tr><th>Cliente</th><th>Total (R$)</th></tr></thead>
+  <tbody>{% for f in fretes %}<tr><td>{{ f.razao_social }}</td><td>{{ f.total|fmt }}</td></tr>{% else %}<tr><td colspan="2" class="vazio">Sem fretes.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}
