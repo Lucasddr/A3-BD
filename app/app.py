@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import psycopg
 from psycopg.rows import dict_row
-from flask import Flask, abort, flash, redirect, render_template, request, url_for
+from flask import Flask, abort, flash, g, redirect, render_template, request, url_for
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://postgres@localhost:5432/transporte_cargas")
 
@@ -162,8 +162,17 @@ def db():
 
 
 def query(sql, params=()):
-    with db() as conn:
-        return conn.execute(sql, params).fetchall()
+    # Consultas reaproveitam uma única conexão por requisição (abrir conexão é a parte lenta)
+    if "conn" not in g:
+        g.conn = psycopg.connect(DATABASE_URL, row_factory=dict_row, prepare_threshold=None, autocommit=True)
+    return g.conn.execute(sql, params).fetchall()
+
+
+@app.teardown_appcontext
+def fecha_conexao(exc):
+    conn = g.pop("conn", None)
+    if conn is not None:
+        conn.close()
 
 
 def get_entity(ent):
