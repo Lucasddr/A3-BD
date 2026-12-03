@@ -52,7 +52,7 @@
 </head>
 <body>
 <header>
-  <a class="marca" href="{{ url_for('home') }}">🚚 Transporte de Cargas</a>
+  <a class="marca" href="{{ url_for('home') }}">Transporte de Cargas</a>
   <nav>
     {% for k, t in MENU %}<a href="{{ url_for('listar', ent=k) }}" class="{{ 'ativo' if ent == k else '' }}">{{ t }}</a>{% endfor %}
   </nav>
