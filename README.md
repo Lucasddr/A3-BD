@@ -38,6 +38,20 @@ Se o seu PostgreSQL pede senha, defina a conexão antes de rodar (PowerShell):
 $env:DATABASE_URL = "postgresql://postgres:SUA_SENHA@localhost:5432/transporte_cargas"
 ```
 
+## 3. Versão publicada (Vercel + Supabase)
+
+O sistema está no ar em **https://a3-transporte-cargas.vercel.app**.
+
+- **Banco:** projeto `a3-transporte-cargas` no Supabase (região São Paulo), criado com os mesmos scripts `01` e `02`. As tabelas têm RLS ativado e a API pública do Supabase não tem acesso a elas; o app conecta direto no Postgres com o usuário `a3_app`, que só pode fazer SELECT, INSERT, UPDATE e DELETE nessas tabelas.
+- **App:** o mesmo Flask da pasta `app/`, publicado como função Python na Vercel (`app/vercel.json`). A conexão usa o pooler do Supabase (porta 6543).
+- **Variáveis na Vercel:** `DATABASE_URL` e `SECRET_KEY` (marcadas como secretas; não ficam no repositório).
+
+Para publicar uma nova versão, de dentro da pasta `app`:
+
+```powershell
+vercel deploy --prod
+```
+
 ## Roteiro sugerido para o vídeo (CRUD)
 
 1. **SELECT** — Painel inicial e listas; use a busca em Clientes.

@@ -16,7 +16,7 @@ from flask import Flask, abort, flash, redirect, render_template, request, url_f
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://postgres@localhost:5432/transporte_cargas")
 
 app = Flask(__name__)
-app.secret_key = "a3-transporte-cargas"
+app.secret_key = os.environ.get("SECRET_KEY", "a3-transporte-cargas")
 
 SITUACOES = ["ABERTA", "EM_TRANSITO", "ENTREGUE", "CANCELADA"]
 CATEGORIAS_CNH = ["A", "B", "C", "D", "E", "AB", "AC", "AD", "AE"]
@@ -157,7 +157,8 @@ MENU = ["clientes", "motoristas", "veiculos", "solicitacoes", "itens", "viagens"
 # Banco de dados
 # ---------------------------------------------------------------------------
 def db():
-    return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+    # prepare_threshold=None: compatível com o pooler do Supabase (modo transação), usado na Vercel
+    return psycopg.connect(DATABASE_URL, row_factory=dict_row, prepare_threshold=None)
 
 
 def query(sql, params=()):
